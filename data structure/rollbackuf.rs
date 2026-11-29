@@ -16,17 +16,20 @@ impl RollbackUF{
     pub fn root(x:usize) -> usize{
         if self.par[x] >= INF{x} else {root(par[x])}
     }
-
+    pub fn size(x:usize) -> usize{
+        self.par[self.root[x]]-INF
+    }
     pub fn same(x:usize, y:usize) -> bool{
-        root(x) == root(y)
+        self.root(x) == self.root(y)
     }
 
+    pub fn undo(){
+        
+    }
     pub fn snapshot(){
         self.hist = vec![];
     }
-
     pub fn rollback(){
         while hist.len() > 0{undo();}
     }
-    
 }
