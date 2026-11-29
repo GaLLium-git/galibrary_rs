@@ -12,8 +12,12 @@ impl RollbackUF{
         }
     }
 
-    pub fn merge(x:usize, y:usize){
-
+    pub fn merge(mut x:usize, mut y:usize){
+        x = self.root(x);y=self.root(y);
+        hist.push((x,par[x]));hist.push((y,par[y]));
+        if par[x] < par[y]{(x,y) = (y,x);}
+        par[x] += par[y]-INF;
+        par[y] = x;
     }
     
     pub fn root(x:usize) -> usize{
