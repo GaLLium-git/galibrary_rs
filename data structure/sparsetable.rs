@@ -12,7 +12,7 @@ pub struct SparseTable<M:Monoid>{
 }
 
 impl<M:Monoid> SparseTable<M>{
-    fn new(val:&Vec<M::S>)->Self{
+    pub fn new(val:&Vec<M::S>)->Self{
         let log = (val.len().ilog2() +1) as usize;
         let len = (1<<log);
         let mut data = vec![vec![M::identity();len];log+1]; //i段目は分割幅2^i
@@ -43,7 +43,7 @@ impl<M:Monoid> SparseTable<M>{
         Self{data}
     }
     
-    fn prod(&self,range: impl std::ops::RangeBounds<usize>)->M::S{
+    pub fn prod(&self,range: impl std::ops::RangeBounds<usize>)->M::S{
         let (mut l, mut r) = get_bounds_usize(range); 
         //assert!(l <= r);
         if r <= l{
