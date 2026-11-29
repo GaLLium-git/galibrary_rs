@@ -4,5 +4,13 @@ pub struct RollbackUF{
 }
 
 impl RollbackUF{
-    fn root
+    pub fn new(N:usize) -> usize{
+
+    }
+    
+    pub fn root(x:usize) -> usize{
+
+    }
+
+    
 }
