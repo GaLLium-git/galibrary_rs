@@ -5,8 +5,11 @@ pub struct RollbackUF{
 
 impl RollbackUF{
     const INF = usize::MAX/2;
-    pub fn new(N:usize) -> usize{
-
+    pub fn new(N:usize) -> Self{
+        Self{
+            par: vec![INF+1;N],
+            hist: vec![],
+        }
     }
 
     pub fn merge(x:usize, y:usize){
