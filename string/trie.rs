@@ -71,29 +71,4 @@ impl Trie{
 }
 
 
-    pub fn ahoc(&mut self){
-        let mut que = VecDeque::new();
-        for &c in 0..26{
-            if self.tree[0][c] == usize::MAX{
-                self.tree[0][c] = 0;
-            }else{
-                self.suff[self.tree[0][c] = 0;
-                que.push_back(self.tree[0][c]);
-            }
-        }
-        while !que.empty(){
-            let v = que.pop_front();
-            for &c in 0..26{
-                let nv = self.tree[v][c];
-                if nv == usize::MAX{
-                    self.tree[v][c] = self.tree[suff[v]][c];
-                }else{
-                    self.suff[nv] = self.tree[self.suff[v]][c];
-                    que.push_back(nv);
-                }
-            }
-        }
-            
-    }
-        
-}
+    
