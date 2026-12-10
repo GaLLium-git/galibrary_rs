@@ -1,5 +1,5 @@
 //Wavelet Matrix
-//座圧したほうがいい？
+//座圧したほうがいい
 pub struct WaveletMatrix{
     data: Vec<BitVec>,
 }
