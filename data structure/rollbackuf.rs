@@ -14,6 +14,7 @@ impl RollbackUF{
 
     pub fn merge(&mut self, mut x:usize, mut y:usize){
         x = self.root(x);y=self.root(y);
+        if x == y{return;}
         self.hist.push((x,self.par[x]));self.hist.push((y,self.par[y]));
         if self. par[x] < self.par[y]{(x,y) = (y,x);}
         self.par[x] += self.par[y]-Self::INF;
@@ -21,7 +22,7 @@ impl RollbackUF{
     }
     
     pub fn root(&self, x:usize) -> usize{
-        if self.par[x] >= Self::INF{x} else {self.root(self.par[x])}
+        if self.par[x] >= Self::INF {x} else {self.root(self.par[x])}
     }
     pub fn size(&self, x:usize) -> usize{
         self.par[self.root(x)]-Self::INF
