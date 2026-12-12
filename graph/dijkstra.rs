@@ -15,7 +15,7 @@ pub fn dijkstra(graph:&Vec<Vec<(usize,usize)>>, root:usize) -> Vec<usize>{
         for &(nex,cost) in graph[pos].iter(){
             if cur[nex] > cur[pos]+cost{
                 cur[nex] = cur[pos]+cost;
-                pq.push((INF-cur[nex],nex)));
+                pq.push((INF-cur[nex],nex));
             }            
         }
     }
