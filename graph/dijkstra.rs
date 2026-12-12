@@ -1,5 +1,4 @@
 pub fn dijkstra(graph:&Vec<Vec<(usize,usize)>>, root:usize) -> Vec<usize>{
-    use std::cmp::Reverse;
     const INF:usize = usize::MAX/2;
     let N = graph.len();
     
