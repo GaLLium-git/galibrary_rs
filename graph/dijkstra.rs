@@ -38,7 +38,7 @@ impl RadixHeap{
     }
 
     pub fn push(&mut self, x:T){
-    
+        self.v[(self.last^x).checked_ilog2().unwrap_or(!0)+1].push(x);
     }
     
     pub fn pop(&mut self) -> T{
