@@ -2,16 +2,15 @@ pub fn dijkstra(graph:&Vec<Vec<(usize,usize)>>, root:usize) -> Vec<usize>{
     const INF:usize = usize::MAX/2;
     let N = graph.len();
     
-    let mut check = vec![false;N+1];
     let mut cur = vec![INF;N+1];
     let mut pq = RadixHeap::new();
     cur[root] = 0;
     pq.push(cur[root] as u128*N as u128+root as u128);
     
     while !(pq.is_empty()) {
-        let pos = (pq.pop().unwrap()%N as u128) as usize;
-        if check[pos]{continue;}
-        check[pos] = true;
+        let mut top = pq.pop().unwrap();
+        let pos = (top%N as u128) as usize; top /= pos;
+        if top > cur[pos]{continue;}
         for &(nex,cost) in graph[pos].iter(){
             if cur[nex] > cur[pos]+cost{
                 cur[nex] = cur[pos]+cost;
@@ -41,7 +40,7 @@ impl RadixHeap{
 
     pub fn push(&mut self, x:T){
         self.sz += 1;
-        self.v[((self.min^x).checked_ilog2().unwrap_or(!0)+1) as usize].push(x);
+        self.v[(T::BITS-(self.min^x).leading_zeros()) as usize].push(x);
     }
     
     pub fn pop(&mut self) -> Option<T>{
@@ -51,11 +50,10 @@ impl RadixHeap{
         while self.v[itr].len() == 0{itr += 1;}
         if itr > 0{
             let old = std::mem::take(&mut self.v[itr]);
-            let nin = *old.iter().min().unwrap();
+            self.min = *old.iter().min().unwrap();
             for &x in old.iter(){
-                self.v[((nin^x).checked_ilog2().unwrap_or(!0)+1) as usize].push(x);
+                self.v[(T::BITS-(self.min^x).leading_zeros()) as usize].push(x);
             }
-            self.min = nin;
         }
 
         self.sz -= 1; self.v[0].pop();
