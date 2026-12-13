@@ -26,7 +26,8 @@ pub fn dijkstra(graph:&Vec<Vec<(usize,usize)>>, root:usize) -> Vec<u128>{
 type T = u128;
 pub struct RadixHeap{
     v:Vec<Vec<T>>,
-    last:T,
+    min:T,
+    sz:usize,
 }
 
 impl RadixHeap{
@@ -34,14 +35,35 @@ impl RadixHeap{
         Self{
             v: vec![vec![];T::BITS+1],
             last: 0,
+            sz: 0,
         }
     }
 
     pub fn push(&mut self, x:T){
-        self.v[(self.last^x).checked_ilog2().unwrap_or(!0)+1].push(x);
+        self.sz += 1;
+        self.v[(self.min^x).checked_ilog2().unwrap_or(!0)+1].push(x);
     }
     
-    pub fn pop(&mut self) -> T{
+    pub fn pop(&mut self) -> Option<T>{
+        if self.sz == 0{return None;}
+
         
+        let mut itr = 0usize;
+        while v[itr].len() == 0{itr += 1;}
+
+        if itr > 0{
+            let nin = v[itr].iter().min().unwrap();
+            for &x in v[itr].iter(){
+                self.v[(nin^x).checked_ilog2().unwrap_or(!0)+1].push(x);
+            }
+            self.min = nin; v[itr].clear();
+        }
+
+        self.sz -= 1; self.v[0].pop();
+        return self.min; 
+    }
+
+    pub fn is_empty(&self) -> bool{
+        self.sz == 0
     }
 }
