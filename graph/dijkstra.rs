@@ -22,10 +22,26 @@ pub fn dijkstra(graph:&Vec<Vec<(usize,usize)>>, root:usize) -> Vec<u128>{
     cur
 }
 
+
+type T = u128;
 pub struct RadixHeap{
-    
+    v:Vec<Vec<T>>,
+    last:T,
 }
 
 impl RadixHeap{
+    pub fn new() -> Self{
+        Self{
+            v: vec![vec![];T::BITS+1],
+            last: 0,
+        }
+    }
 
+    pub fn push(&mut self, x:T){
+    
+    }
+    
+    pub fn pop(&mut self) -> T{
+        
+    }
 }
