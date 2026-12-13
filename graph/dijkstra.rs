@@ -6,16 +6,16 @@ pub fn dijkstra(graph:&Vec<Vec<(usize,usize)>>, root:usize) -> Vec<u128>{
     let mut cur = vec![INF;N+1];
     let mut pq = RadixHeap::new();
     cur[root] = 0;
-    pq.push(cur[root]*N+root as u128);
+    pq.push(cur[root]*N as u128+root as u128);
     
     while !(pq.is_empty()) {
-        let pos = pq.pop().unwrap()%N;
+        let pos = (pq.pop().unwrap()%N as u128) as usize;
         if check[pos]{continue;}
         check[pos] = true;
         for &(nex,cost) in graph[pos].iter(){
             if cur[nex] > cur[pos]+cost as u128{
                 cur[nex] = cur[pos]+cost as u128;
-                pq.push(cur[nex]*N+nex as u128);
+                pq.push(cur[nex]*N as u128+nex as u128);
             }            
         }
     }
@@ -33,34 +33,32 @@ pub struct RadixHeap{
 impl RadixHeap{
     pub fn new() -> Self{
         Self{
-            v: vec![vec![];T::BITS+1],
-            last: 0,
+            v: vec![vec![];T::BITS as usize+1],
+            min: 0,
             sz: 0,
         }
     }
 
     pub fn push(&mut self, x:T){
         self.sz += 1;
-        self.v[(self.min^x).checked_ilog2().unwrap_or(!0)+1].push(x);
+        self.v[((self.min^x).checked_ilog2().unwrap_or(!0)+1) as usize].push(x);
     }
     
     pub fn pop(&mut self) -> Option<T>{
         if self.sz == 0{return None;}
-
         
         let mut itr = 0usize;
-        while v[itr].len() == 0{itr += 1;}
-
+        while self.v[itr].len() == 0{itr += 1;}
         if itr > 0{
-            let nin = v[itr].iter().min().unwrap();
-            for &x in v[itr].iter(){
-                self.v[(nin^x).checked_ilog2().unwrap_or(!0)+1].push(x);
+            let nin = *self.v[itr].iter().min().unwrap();
+            for &x in self.v[itr].clone().iter(){
+                self.v[((nin^x).checked_ilog2().unwrap_or(!0)+1) as usize].push(x);
             }
-            self.min = nin; v[itr].clear();
+            self.min = nin; self.v[itr].clear();
         }
 
         self.sz -= 1; self.v[0].pop();
-        return self.min; 
+        return Some(self.min); 
     }
 
     pub fn is_empty(&self) -> bool{
