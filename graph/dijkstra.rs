@@ -4,21 +4,28 @@ pub fn dijkstra(graph:&Vec<Vec<(usize,usize)>>, root:usize) -> Vec<usize>{
     
     let mut check = vec![false;N+1];
     let mut cur = vec![INF;N+1];
-    let mut pq = BinaryHeap::new();
+    let mut pq = RadixHeap::new();
     cur[root] = 0;
-    pq.push((INF-cur[root],root));
+    pq.push(cur[root]*N+root);
     
     while !(pq.is_empty()) {
-        let (_,pos) = pq.pop().unwrap();
+        let pos = pq.pop().unwrap()%N;
         if check[pos]{continue;}
         check[pos] = true;
         for &(nex,cost) in graph[pos].iter(){
             if cur[nex] > cur[pos]+cost{
                 cur[nex] = cur[pos]+cost;
-                pq.push((INF-cur[nex],nex));
+                pq.push(cur[nex]*N+nex);
             }            
         }
     }
     cur
 }
 
+pub struct RadixHeap{
+    
+}
+
+impl RadixHeap{
+
+}
