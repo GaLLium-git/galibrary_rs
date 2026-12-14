@@ -11,9 +11,9 @@ fn Larsch(N:usize, f:impl Fn(usize,usize)->T) -> Vec<T>{
         for k in arg[l]..=arg[r]{
             (min[m],arg[m]) = (min[m],arg[m]).min((score(k,m),k));
         }
-        solve(l,m,dp,arg,score);
-        for k in l+1..=m{(dp[r],arg[r]) = (dp[r],arg[r]).min((score(k,r),k));}
-        solve(m,r,dp,arg,score);
+        solve(l,m,min,arg,score);
+        for k in l+1..=m{(min[r],arg[r]) = (min[r],arg[r]).min((score(k,r),k));}
+        solve(m,r,min,arg,score);
     }
     
     solve(0,N-1,&mut min,&mut arg,&score);
