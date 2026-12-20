@@ -16,6 +16,7 @@ impl PrioritySum{
             low: BinaryHeap::new(),
             degh: BinaryHeap::new(),
             dow: BinaryHeap::new(),
+            K: 0,
             Sum: 0,
         }
     }
