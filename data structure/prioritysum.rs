@@ -1,3 +1,4 @@
+//存在しない値をpopすると壊れる
 use std::cmp::*;
 type T = i64;
 pub struct PrioritySum{
