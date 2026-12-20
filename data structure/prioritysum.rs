@@ -21,18 +21,18 @@ impl PrioritySum{
         }
     }
 
-    fn modify(){
+    fn modify(&mut self){
         while self.high.len() < self.K+self.dow.len() && !self.low.is_empty(){
             let t = self.low.pop().unwrap();
-            if !self.dow.is_empty() && t = self.dow.peek().unwrap(){self.dow.pop();}
+            if !self.dow.is_empty() && t == *self.dow.peek().unwrap(){self.dow.pop();}
             else{self.high.push(Reverse(t)); self.Sum += t;}
         }
         while self.high.len() > self.K+self.dow.len(){
             let Reverse(t) = self.high.pop().unwrap();
-            if !self.degh.is_empty() && Reverse(t) = self.degh.peek().unwrap(){self.degh.pop();}
+            if !self.degh.is_empty() && Reverse(t) == *self.degh.peek().unwrap(){self.degh.pop();}
             else{self.low.push(t); self.Sum -= t;}
         }
-        while !self.degh.is_empty && self.high.peek().unwrap() == self.degh.peek().unwrap(){
+        while !self.degh.is_empty() && self.high.peek().unwrap() == self.degh.peek().unwrap(){
             self.high.pop(); self.degh.pop();
         }                                         
     }
@@ -42,7 +42,7 @@ impl PrioritySum{
     pub fn pop(&mut self, x:T){
         if !self.high.is_empty(){
             self.Sum -= x;
-            let t = self.high.peek().unwrap();
+            let Reverse(t) = *self.high.peek().unwrap();
             if t == x{self.high.pop();} else{self.degh.push(Reverse(x));}
         }else{self.dow.push(x);}
     }
