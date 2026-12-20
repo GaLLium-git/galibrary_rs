@@ -32,7 +32,7 @@ impl PrioritySum{
             if !self.degh.is_empty() && Reverse(t) == *self.degh.peek().unwrap(){self.degh.pop();}
             else{self.low.push(t); self.Sum -= t;}
         }
-        while !self.degh.is_empty() && self.high.peek().unwrap() == self.degh.peek().unwrap(){
+        while !self.high.is_empty() && !self.degh.is_empty() && self.high.peek().unwrap() == self.degh.peek().unwrap(){
             self.high.pop(); self.degh.pop();
         }                                         
     }
@@ -43,8 +43,11 @@ impl PrioritySum{
         if !self.high.is_empty(){
             self.Sum -= x;
             let Reverse(t) = *self.high.peek().unwrap();
-            if t == x{self.high.pop();} else{self.degh.push(Reverse(x));}
+            if x == t{self.high.pop();}
+            else if x > t{self.degh.push(Reverse(x));}
+            else{self.dow.push(x);}
         }else{self.dow.push(x);}
+        self.modify();
     }
     pub fn sum(&self) -> T{self.Sum}
 }
