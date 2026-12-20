@@ -41,10 +41,9 @@ impl PrioritySum{
     pub fn push(&mut self, x:T){self.high.push(Reverse(x)); self.Sum += x; self.modify();}
     pub fn pop(&mut self, x:T){
         if !self.high.is_empty(){
-            self.Sum -= x;
             let Reverse(t) = *self.high.peek().unwrap();
-            if x == t{self.high.pop();}
-            else if x > t{self.degh.push(Reverse(x));}
+            if x == t{self.Sum -= x; self.high.pop();}
+            else if x > t{self.Sum -= x; self.degh.push(Reverse(x));}
             else{self.dow.push(x);}
         }else{self.dow.push(x);}
         self.modify();
