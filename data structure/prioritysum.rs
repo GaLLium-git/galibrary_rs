@@ -1,9 +1,10 @@
+use std::cmp::*;
 type T = i64;
 pub struct PrioritySum{
-    high: BinaryHeap<T>,
+    high: BinaryHeap<Reverse<T>>,
     low: BinaryHeap<T>,
-    lazyhigh: BinaryHeap<T>,
-    lazylow: BinaryHeap<T>,
+    degh: BinaryHeap<Reverse<T>>,
+    dow: BinaryHeap<T>,
     K: usize,
     Sum: T,
 }
@@ -21,23 +22,28 @@ impl PrioritySum{
 
     fn modify(){
         while self.high.len() < self.K+self.dow.len() && !self.low.is_empty(){
-            let mut t = self.low.pop().unwrap();
+            let t = self.low.pop().unwrap();
             if !self.dow.is_empty() && t = self.dow.peek().unwrap(){self.dow.pop();}
-            else{self.high.push(t); self.Sum += t;}
+            else{self.high.push(Reverse(t)); self.Sum += t;}
         }
-
-        
-                
-                                            
+        while self.high.len() > self.K+self.dow.len(){
+            let Reverse(t) = self.high.pop().unwrap();
+            if !self.degh.is_empty() && Reverse(t) = self.degh.peek().unwrap(){self.degh.pop();}
+            else{self.low.push(t); self.Sum -= t;}
+        }
+        while !self.degh.is_empty && self.high.peek().unwrap() == self.degh.peek().unwrap(){
+            self.high.pop(); self.degh.pop();
+        }                                         
     }
 
     pub fn set_k(&mut self, k:usize){self.K = k; self.modify();}
-    pub fn push(&mut self, x:T){self.high.push(x); self.Sum += x; self.modify();}
+    pub fn push(&mut self, x:T){self.high.push(Reverse(x)); self.Sum += x; self.modify();}
     pub fn pop(&mut self, x:T){
-        
+        if !self.high.is_empty(){
+            self.Sum -= x;
+            let t = self.high.peek().unwrap();
+            if t == x{self.high.pop();} else{self.degh.push(Reverse(x));}
+        }else{self.dow.push(x);}
     }
-
-    
     pub fn sum(&self) -> T{self.Sum}
-   
 }
