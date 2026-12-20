@@ -22,12 +22,12 @@ impl PrioritySum{
     }
 
     fn modify(&mut self){
-        while self.high.len() < self.K+self.dow.len() && !self.low.is_empty(){
+        while self.high.len() < self.K+self.degh.len() && !self.low.is_empty(){
             let t = self.low.pop().unwrap();
             if !self.dow.is_empty() && t == *self.dow.peek().unwrap(){self.dow.pop();}
             else{self.high.push(Reverse(t)); self.Sum += t;}
         }
-        while self.high.len() > self.K+self.dow.len(){
+        while self.high.len() > self.K+self.degh.len(){
             let Reverse(t) = self.high.pop().unwrap();
             if !self.degh.is_empty() && Reverse(t) == *self.degh.peek().unwrap(){self.degh.pop();}
             else{self.low.push(t); self.Sum -= t;}
