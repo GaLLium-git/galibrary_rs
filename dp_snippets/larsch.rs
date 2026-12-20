@@ -1,6 +1,6 @@
 //N頂点のDAG, l-rのコストf(l,r)
 type T = i64;
-fn Larsch(N:usize, f:impl FnMut(usize,usize)->T) -> Vec<T>{
+fn Larsch(N:usize, mut f:impl FnMut(usize,usize)->T) -> Vec<T>{
     let mut min = vec![T::MAX;N]; min[0] = 0; min[N-1] = f(0,N-1);
     let mut arg = vec![0usize;N];
 
