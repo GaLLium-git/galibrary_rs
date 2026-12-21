@@ -6,7 +6,7 @@ where
     F: Fn(usize) -> bool,
 {
     let (mut l, mut r) = get_bounds_usize(range);
-    while r-l > 0{
+    while l < r{
         let m = l+(r-l)/2;
         if f(m){r = m}
         else{l = m+1;}
@@ -22,7 +22,7 @@ where
     F: Fn(f64) -> bool,
 {
     let (mut l, mut r) = get_bounds_f64(range);
-    while r - l > eps{
+    while l+eps < r{
         let m = (l+r)/2.0;
         if f(m){r = m;}
         else{l = m;}
