@@ -1,3 +1,4 @@
+fn parallelbsearch(len:usize, init:impl Fn(), operate:impl Fn(usize), f:Fn(usize)->bool) -> Vec<usize>{
     let mut left = vec![0usize;Q];
     let mut right = vec![len;Q];
     for _ in 0..30{
@@ -6,15 +7,16 @@
             if left[i] < right[i]{check[(left[i]+right[i])/2].push(i);}
         }
         
-        let mut uf = Dsu::new(W*H+7);
+        init();
         for k in 0..len{
-            uf.merge(edge[k].1,edge[k].2);
+            operate(k);
             for &i in check[k].iter(){
-                if uf.same(query[i].0,query[i].1){right[i] = k;}
+                if f(i){right[i] = k;}
                 else{left[i] = k+1};
             } 
         }
     }
+}   
     
     
     
