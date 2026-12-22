@@ -1,17 +1,16 @@
-//HL分解 (可換モノイド)
+//HL分解
 pub struct HLD{
     graph: Vec<Vec<usize>>,
-    depth: Vec<usize>, //深さ
-    parent: Vec<usize>, //親
-    size: Vec<usize>,  //部分木のサイズ
-    heavy: Vec<usize>, //heavyな子
-    top: Vec<usize>,  //属するheavyパスの根
-    index: Vec<usize>, //列に直したときのインデックス
-    cur: usize, //indexの計算用
+    depth: Vec<usize>,
+    parent: Vec<usize>, 
+    size: Vec<usize>, 
+    heavy: Vec<usize>, 
+    top: Vec<usize>, 
+    index: Vec<usize>,
+    cur: usize, 
 }
 
 impl HLD{
-    //構築
     pub fn new(graph:&Vec<Vec<usize>>, root:usize) -> Self{
         let len = graph.len();
         let mut hld = Self{
@@ -29,7 +28,7 @@ impl HLD{
         hld
     }
     
-    //depth,parent,size,heavyを作る
+    //depth,parent,size,heavy
     fn dfs1(&mut self, v:usize, p:usize){
         self.parent[v] = p;
         if p!=usize::MAX {self.depth[v] = self.depth[p]+1;}
@@ -48,7 +47,7 @@ impl HLD{
         self.size[v] = sz;
     }
     
-    //top,indexを作る(heavy辺を優先するDFS)
+    //top,index
     fn dfs2(&mut self, v:usize, t:usize){
         self.index[v] = self.cur;
         self.cur += 1;
@@ -63,7 +62,6 @@ impl HLD{
         }
     }
     
-    //LCA
     pub fn lca(&self, mut u:usize, mut v:usize) -> usize{
         loop{
             if self.top[u] == self.top[v]{
@@ -96,7 +94,7 @@ impl HLD{
        }
     }
     
-    //indexでのvの部分木の半開区間[l,r) を返す
+    //indexでのvの部分木の半開区間[l,r)を返す
     pub fn subtree_range(&self, v:usize) -> (usize,usize){
         (self.index[v], self.index[v]+self.size[v])
     }
