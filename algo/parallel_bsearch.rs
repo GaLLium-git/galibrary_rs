@@ -1,4 +1,4 @@
-fn parallelbsearch(len:usize, init:impl Fn(), operate:impl Fn(usize), f:Fn(usize)->bool) -> Vec<usize>{
+fn parallelbsearch(len:usize, init:impl Fn(), operate:impl Fn(usize), f:impl Fn(usize)->bool) -> Vec<usize>{
     let mut left = vec![0usize;Q];
     let mut right = vec![len;Q];
     for _ in 0..30{
@@ -16,6 +16,7 @@ fn parallelbsearch(len:usize, init:impl Fn(), operate:impl Fn(usize), f:Fn(usize
             } 
         }
     }
+    left
 }   
     
     
