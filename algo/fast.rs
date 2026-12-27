@@ -1,7 +1,7 @@
 //定数倍高速化を頑張ろう
 
 
-/* avx512f
+/* SIMD
 target_featureを付けるだけで通るように書こう(自分でも命令書けそうなループにするべき，ifとか変数間に依存があるのは良くない？)
 storeu,add,sub,mask_add,maskz_add,mask_mov,maskz_mov,mask_blend,...
 */
