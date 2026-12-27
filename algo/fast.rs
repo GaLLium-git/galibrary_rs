@@ -1,33 +1,16 @@
-//例
-/*
-storeu,add,sub,mask_add,maskz_add,mask_mov,maskz_mov,mask_blend,...とかも
+//定数倍高速化を頑張ろう
+
+
+/* avx512f
+target_featureを付けるだけで通るように書こう(自分でも命令書けそうなループにするべき，ifとか変数に依存があるのは良くない？)
+storeu,add,sub,mask_add,maskz_add,mask_mov,maskz_mov,mask_blend,...
 */
 
-use proconio::*;
 use std::arch::x86_64::*;
+fn main(){unsafe{solve();}}
 #[target_feature(enable = "avx512f")]
 unsafe fn solve(){
-    input!{
-        N:usize,
-        Q:usize,
-    }
-    let mut S = vec![];
-    let mut T = vec![];
-    let mut U = vec![];
-    for _ in 0..N{
-        input!{
-            s:i32,
-            t:i32,
-        }
-        S.push(s);T.push(t);U.push(s+t);
-    }
     for _ in 0..Q{
-        input!{
-            x:i32,
-            y:i32,
-            z:i32,
-        }
-        let mut ans = 0u32;
         let mut i = 0;
         while i+16 < N{
             let ss = _mm512_loadu_si512(S.as_ptr().add(i) as *const _);
@@ -47,7 +30,4 @@ unsafe fn solve(){
         }
         println!("{}",ans);
     }
-}
-fn main(){
-    unsafe{solve();}
 }
