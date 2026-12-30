@@ -99,6 +99,8 @@ impl WaveletMatrix{
         let cnt = self.rangefreq(l..r, x);
         self.kth_smallest(l..r, cnt)
     }
+
+    pub fn topk_sum()
     
 }
 
