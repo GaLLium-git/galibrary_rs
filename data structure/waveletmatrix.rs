@@ -104,7 +104,7 @@ impl WaveletMatrix{
     
 }
 
-//ビット列に対する操作
+
 #[derive(Clone)]
 struct BitVec{
     bits: Vec<usize>,
