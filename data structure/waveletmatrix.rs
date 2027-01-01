@@ -6,7 +6,7 @@ pub struct WaveletMatrix{
 
 impl WaveletMatrix{
     pub fn new(val:&Vec<usize>) -> Self{
-        let log = val.iter().max().unwrap().ilog2() as usize;
+        let log = val.iter().max().unwrap_or(0).ilog2() as usize;
         let mut data = vec![BitVec::new(val.len());log+1];
         let mut cur = val.clone();
         for b in (0..=log).rev(){
